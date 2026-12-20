@@ -1,0 +1,5 @@
+node_modules/
+记录库/
+导出/
+*.log
+.DS_Store

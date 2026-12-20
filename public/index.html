@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>班长工作台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <img class="logo" src="/logo.jpg" alt="班徽">
+        <span class="brand-name">班长工作台</span>
+      </div>
+      <nav class="side-nav">
+        <a class="side-item active" data-view="overview">首页</a>
+        <a class="side-item" data-view="records">记录库</a>
+        <a class="side-item" data-view="members">成员档案</a>
+        <a class="side-item" data-view="background">背景设置</a>
+      </nav>
+      <div class="side-foot">
+        <button id="themeToggle" class="pill">深色</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="page-title" id="pageTitle">首页</div>
+      </header>
+
+      <main class="content">
+        <!-- 概览 -->
+        <section class="view" id="view-overview">
+          <div class="hero">
+            <div class="hero-left">
+              <h1>班长工作台</h1>
+              <p class="sub">班级荣誉与活动记录中心</p>
+            </div>
+            <div class="hero-total">
+              <div class="hero-num" id="heroTotal">0</div>
+              <div class="hero-lbl">条记录</div>
+            </div>
+          </div>
+
+          <div class="overview-top" id="overviewTop">
+            <div class="class-carousel" id="classCarousel" hidden>
+              <div class="carousel-view" id="carouselView" title="点击上传照片">
+                <div class="car-empty" id="carEmpty">＋<small>点击添加</small></div>
+                <img id="carImg" alt="班级照片" hidden>
+              </div>
+              <div class="car-badge" id="carBadge" hidden>
+                <button id="carPrev" type="button">‹</button>
+                <span class="cnt" id="carCount">1/1</span>
+                <button id="carNext" type="button">›</button>
+              </div>
+              <input type="file" id="classPhotoInput" accept="image/*" multiple hidden>
+            </div>
+          <section class="card" id="classInfoCard">
+            <div class="card-title-row">
+              <div class="card-title">班级简介</div>
+              <div class="toolbar">
+                <button id="btnAutofillCI" class="pill" type="button">从名单自动统计</button>
+                <button id="btnEditCI" class="pill" type="button">编辑</button>
+              </div>
+            </div>
+            <div id="classInfoView"></div>
+            <div id="classInfoEdit" hidden>
+              <div class="ci-edit"><textarea id="ciIntro" rows="3"></textarea></div>
+              <div class="ci-nums">
+                <label>班级人数 <input type="number" id="ciClass" min="0"></label>
+                <label>团员人数 <input type="number" id="ciLeague" min="0"></label>
+                <label>入党人数 <input type="number" id="ciParty" min="0"></label>
+              </div>
+              <div class="ci-actions">
+                <button id="btnSaveCI" class="btn-accent" type="button">保存</button>
+                <button id="btnCancelCI" class="btn-ghost" type="button">取消</button>
+              </div>
+            </div>
+          </section>
+          </div>
+
+          <section class="tiles" id="tiles" aria-label="分类概览"></section>
+
+          <section class="charts">
+            <div class="card"><div class="card-title">分类统计</div><div class="viz-root" id="chartCategory"></div></div>
+            <div class="card"><div class="card-title">按月新增</div><div class="viz-root" id="chartMonth"></div></div>
+          </section>
+
+          <section class="card">
+            <div class="card-title">成员</div>
+            <div class="chips" id="peopleChips"></div>
+          </section>
+        </section>
+
+        <!-- 记录库 -->
+        <section class="view" id="view-records" hidden>
+          <div class="card">
+            <div class="card-title-row">
+              <div class="card-title">记录库</div>
+              <div class="toolbar">
+                <button id="btnExportRecords" class="pill" type="button">导出Word</button>
+                <button id="btnOpenRecords" class="pill" type="button">WPS打开</button>
+                <button id="btnGroup" class="pill" type="button">按日期分组</button>
+                <button id="btnGrid" class="pill active" type="button">网格</button>
+                <button id="btnTable" class="pill" type="button">表格</button>
+              </div>
+            </div>
+            <div class="filters">
+              <select id="fCategory">
+                <option value="">全部分类</option>
+                <option>荣誉证书</option>
+                <option>团日活动</option>
+                <option>活动照片-全班</option>
+                <option>活动照片-个人</option>
+                <option>待确认</option>
+              </select>
+              <input id="fQ" type="search" placeholder="搜索描述 / 文件名 / 人物">
+              <input id="fPerson" type="text" placeholder="人物">
+              <span id="resultCount" class="muted"></span>
+            </div>
+            <div id="gallery" class="gallery"></div>
+            <div id="photoTable" class="table-wrap" hidden></div>
+          </div>
+        </section>
+
+        <!-- 成员档案 -->
+        <section class="view" id="view-members" hidden>
+          <div class="card">
+            <div class="card-title-row">
+              <div class="card-title">成员档案</div>
+              <div class="toolbar">
+                <button id="btnUploadMember" class="btn-ghost" type="button">上传照片</button>
+                <button id="btnImportExcel" class="btn-accent" type="button">导入 Excel</button>
+                <button id="btnClearMembers" class="btn-ghost" type="button">清空</button>
+                <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden>
+              </div>
+            </div>
+            <div class="filters">
+              <input id="memberQ" type="search" placeholder="搜索姓名 / 学号 / 班级">
+              <span id="memberCount" class="muted"></span>
+            </div>
+            <div id="memberTable" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 背景设置 -->
+        <section class="view" id="view-background" hidden>
+          <div class="card">
+            <div class="card-title">背景设置</div>
+            <p class="muted">选择一张预设校园风景，或上传自己的图片作为工作台背景。</p>
+            <div class="bg-grid" id="bgGrid"></div>
+            <div class="bg-actions">
+              <button id="btnUploadBg" class="btn-ghost" type="button">上传自己的背景</button>
+              <input type="file" id="bgInput" accept="image/*" hidden>
+              <button id="btnNoBg" class="btn-ghost" type="button">无背景</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">班级轮播照片</div>
+            <p class="muted">上传多张照片，会在首页「模式二」左右轮播展示。</p>
+            <div class="bg-actions">
+              <button id="btnUploadCarPhotos" class="btn-accent" type="button">上传照片</button>
+              <input type="file" id="carPhotosInput" accept="image/*" multiple hidden>
+            </div>
+            <div class="car-photo-list" id="carPhotoList"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">记录库位置：D:\ClaudeWorkspace\20261220-班级照片平台\记录库\ · 识别引擎 DeepSeek</footer>
+    </div>
+  </div>
+
+  <button id="btnSettings" class="float-btn" type="button" title="显示设置">⚙</button>
+  <div id="settingsPanel" class="float-panel" hidden>
+    <h3>显示设置</h3>
+    <div class="fp-row">
+      <div class="fp-label"><span>背景清晰度</span><span id="fpBgOpacityVal">30%</span></div>
+      <input type="range" id="fpBgOpacity" min="0" max="100" step="1">
+    </div>
+    <div class="fp-row">
+      <div class="fp-label"><span>面板不透明度</span><span id="fpPanelAlphaVal">100%</span></div>
+      <input type="range" id="fpPanelAlpha" min="20" max="100" step="1">
+    </div>
+    <div class="fp-row">
+      <div class="fp-label"><span>首页布局</span></div>
+      <div class="fp-modes">
+        <button class="pill fp-mode active" id="modeBtn1" type="button"><span class="name" id="modeName1">模式一</span><span class="edit" id="modeEdit1" title="重命名">✎</span></button>
+        <button class="pill fp-mode" id="modeBtn2" type="button"><span class="name" id="modeName2">模式二</span><span class="edit" id="modeEdit2" title="重命名">✎</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="studentModal" class="lightbox" hidden>
+    <div class="lightbox-bg" id="studentModalBg"></div>
+    <div class="student-body">
+      <div class="student-head">
+        <div>
+          <div class="student-name" id="stuName"></div>
+          <div class="student-sub" id="stuSub"></div>
+        </div>
+        <div class="toolbar">
+          <button id="btnUploadToStudent" class="btn-accent" type="button">上传照片</button>
+          <button id="btnExportStudent" class="btn-ghost" type="button">导出Word</button>
+          <button id="btnOpenStudent" class="btn-ghost" type="button">WPS打开</button>
+          <button id="studentClose" class="pill" type="button">关闭</button>
+        </div>
+      </div>
+      <div class="student-photos" id="stuPhotos"></div>
+    </div>
+  </div>
+
+  <div id="uploadModal" class="lightbox" hidden>
+    <div class="lightbox-bg" id="uploadModalBg"></div>
+    <div class="upload-body">
+      <div class="upload-head">
+        <div class="card-title">上传照片</div>
+        <button id="uploadClose" class="pill" type="button">关闭</button>
+      </div>
+      <div class="uf-row">
+        <label>分类</label>
+        <select id="ufCategory">
+          <option>荣誉证书</option>
+          <option>团日活动</option>
+          <option>活动照片-个人</option>
+          <option>活动照片-全班</option>
+        </select>
+      </div>
+      <div class="uf-row">
+        <label>人物（可选）</label>
+        <select id="ufPerson"><option value="">（不指定）</option><option value="多人">多人</option></select>
+      </div>
+      <div class="uf-row">
+        <button id="ufPick" class="btn-accent" type="button">选择文件</button>
+        <input type="file" id="ufInput" accept="image/*" multiple hidden>
+        <span id="ufInfo" class="muted"></span>
+      </div>
+      <div class="uf-confirm" id="ufConfirm" hidden>
+        <span id="ufConfirmText"></span>
+        <button id="ufUpload" class="btn-accent" type="button">确认上传</button>
+      </div>
+      <div id="ufStatus" class="muted"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-bg" id="lightboxBg"></div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" alt="">
+      <div id="lightboxMeta"></div>
+      <div class="lb-assign">
+        <span>人物</span>
+        <select id="lbPerson"></select>
+        <button id="lbSavePerson" class="pill" type="button">保存</button>
+      </div>
+      <button id="lightboxClose" class="pill" type="button">关闭</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

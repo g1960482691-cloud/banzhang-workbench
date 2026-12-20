@@ -1,0 +1,16 @@
+{
+  "name": "class-photo-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "班级照片资料库 - 拖入自动识别归类",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "docx": "^9.18.0",
+    "image-size": "^1.1.1",
+    "xlsx": "^0.18.5"
+  }
+}
